@@ -58,7 +58,6 @@
             font-size: 13.5px;
         }
 
-        /* تكبير قسم المعلومات وتوسيع المساحة */
         .workspace {
             display: grid;
             grid-template-columns: 1.3fr 1fr;
@@ -138,7 +137,6 @@
             display: none;
         }
 
-        /* معاينة السيرة الذاتية A4 */
         .preview-wrapper {
             display: flex;
             justify-content: center;
@@ -294,32 +292,32 @@
         <div class="grid-2">
             <div>
                 <label id="lblName">الاسم الكامل</label>
-                <input type="text" id="fullName" placeholder="مثال: حسن جمعة" oninput="updateCV()">
+                <input type="text" id="fullName" placeholder="مثال: كريم المنصور" oninput="updateCV()">
             </div>
             <div>
                 <label id="lblTitle">المسمى الوظيفي / التخصص</label>
-                <input type="text" id="jobTitle" placeholder="مثال: فني تصوير طبي" oninput="updateCV()">
+                <input type="text" id="jobTitle" placeholder="مثال: أخصائي تسويق رقمي" oninput="updateCV()">
             </div>
             <div>
                 <label id="lblPhone">رقم الهاتف</label>
-                <input type="text" id="phone" placeholder="05XX XXX XX XX" oninput="updateCV()">
+                <input type="text" id="phone" placeholder="+90 555 000 11 22" oninput="updateCV()">
             </div>
             <div>
                 <label id="lblEmail">البريد الإلكتروني</label>
-                <input type="email" id="email" placeholder="example@mail.com" oninput="updateCV()">
+                <input type="email" id="email" placeholder="karim.mansour@example.com" oninput="updateCV()">
             </div>
             <div>
                 <label id="lblLocation">المدينة / المنطقة</label>
-                <input type="text" id="location" placeholder="العثمانية، تركيا" oninput="updateCV()">
+                <input type="text" id="location" placeholder="إسطنبول، تركيا" oninput="updateCV()">
             </div>
             <div>
                 <label id="lblWebsite">لينكدإن / موقع / معرض أعمال</label>
-                <input type="text" id="website" placeholder="linkedin.com/in/username" oninput="updateCV()">
+                <input type="text" id="website" placeholder="linkedin.com/in/karimmansour" oninput="updateCV()">
             </div>
         </div>
 
         <label id="lblSummary">نبذة تعريفية / ملخص</label>
-        <textarea id="summary" placeholder="اكتب نبذة مختصرة عن هدفك المهني، خبراتك، وأبرز نقاط القوة لديك..." oninput="updateCV()"></textarea>
+        <textarea id="summary" placeholder="مثال: خبير في إدارة الحملات الإعلانية وتحليل البيانات مع خبرة 4 سنوات في السوق المحلي..." oninput="updateCV()"></textarea>
 
         <h2 id="sec2Title">2. الخبرات العملية</h2>
         <div id="expList"></div>
@@ -331,10 +329,10 @@
 
         <h2 id="sec4Title">4. المهارات والمعلومات الإضافية</h2>
         <label id="lblSkills">المهارات (افصل بينها بفاصلة)</label>
-        <input type="text" id="skills" placeholder="مثال: العمل الجماعي، أوفيس، الأشعة السينية، التصوير الطبقي" oninput="updateCV()">
+        <input type="text" id="skills" placeholder="مثال: إدارة المشاريع، إكسل، خدمة العملاء، التواصل" oninput="updateCV()">
 
-        <label id="lblExtra">الشهادات / معلومات إضافية (الخدمة العسكرية، رخصة القيادة، اللغات...)</label>
-        <textarea id="extra" placeholder="مثال: الخدمة العسكرية: مكتملة | رخصة قيادة: فئة B | الشهادات..." oninput="updateCV()"></textarea>
+        <label id="lblExtra">الشهادات / معلومات إضافية (رخصة القيادة، اللغات، الدورات...)</label>
+        <textarea id="extra" placeholder="مثال: اللغات: العربية، التركية، الإنجليزية | دورات تدريبية معتمدة..." oninput="updateCV()"></textarea>
     </div>
 
     <div class="preview-wrapper">
@@ -377,7 +375,7 @@
 </div>
 
 <script>
-    const STORAGE_KEY = "cv_builder_tr_ar_en_v3";
+    const STORAGE_KEY = "cv_builder_tr_ar_en_v4";
     let currentLang = "ar";
     let photoData = "";
     let experiences = [];
@@ -394,35 +392,35 @@
             photoLbl: "الصورة الشخصية (اختياري)",
             delPhoto: "إزالة الصورة",
             nameLbl: "الاسم الكامل",
-            namePh: "مثال: حسن جمعة",
+            namePh: "مثال: كريم المنصور",
             titleLbl: "المسمى الوظيفي / التخصص",
-            titlePh: "مثال: فني تصوير طبي",
+            titlePh: "مثال: أخصائي تسويق رقمي",
             phoneLbl: "رقم الهاتف",
-            phonePh: "05XX XXX XX XX",
+            phonePh: "+90 555 000 11 22",
             emailLbl: "البريد الإلكتروني",
-            emailPh: "example@mail.com",
+            emailPh: "karim.mansour@example.com",
             locLbl: "المدينة / المنطقة",
-            locPh: "العثمانية، تركيا",
+            locPh: "إسطنبول، تركيا",
             webLbl: "لينكدإن / موقع / معرض أعمال",
-            webPh: "linkedin.com/in/username",
+            webPh: "linkedin.com/in/karimmansour",
             sumLbl: "نبذة تعريفية / ملخص",
-            sumPh: "اكتب نبذة مختصرة عن هدفك المهني، خبراتك، وأبرز نقاط القوة لديك...",
+            sumPh: "مثال: خبير في إدارة الحملات الإعلانية وتحليل البيانات مع خبرة 4 سنوات في السوق المحلي...",
             sec2: "2. الخبرات العملية",
             addExp: "+ إضافة خبرة",
-            expRolePh: "المسمى الوظيفي / الدور",
-            expCompPh: "اسم الشركة / المؤسسة",
-            expDatePh: "الفترة (مثال: 2025 - 2026)",
-            expDescPh: "المهام والمسؤوليات والإنجازات...",
+            expRolePh: "مثال: منسق مبيعات",
+            expCompPh: "مثال: شركة الأفق التجارية",
+            expDatePh: "مثال: 2023 - 2025",
+            expDescPh: "مثال: متابعة طلبات العملاء وتنسيق الجرد الشهري وإعداد التقارير...",
             sec3: "3. التعليم والمؤهلات",
             addEdu: "+ إضافة مؤهل تعليمي",
-            eduDegPh: "التخصص / الدرجة العلمية",
-            eduSchPh: "اسم المدرسة / الجامعة",
-            eduDatePh: "الفترة (مثال: 2022 - 2024)",
+            eduDegPh: "مثال: بكالوريوس نظم معلومات",
+            eduSchPh: "مثال: جامعة مرمرة",
+            eduDatePh: "مثال: 2019 - 2023",
             sec4: "4. المهارات والمعلومات الإضافية",
             skillsLbl: "المهارات (افصل بينها بفاصلة)",
-            skillsPh: "مثال: العمل الجماعي، أوفيس، الأشعة السينية، التصوير الطبقي",
-            extraLbl: "الشهادات / معلومات إضافية (الخدمة العسكرية، رخصة القيادة، اللغات...)",
-            extraPh: "مثال: الخدمة العسكرية: مكتملة | رخصة قيادة: فئة B | الشهادات...",
+            skillsPh: "مثال: إدارة المشاريع، إكسل، خدمة العملاء، التواصل",
+            extraLbl: "الشهادات / معلومات إضافية (رخصة القيادة، اللغات، الدورات...)",
+            extraPh: "مثال: اللغات: العربية، التركية، الإنجليزية | دورات تدريبية معتمدة...",
             delBtn: "حذف",
             defaultName: "الاسم الكامل",
             defaultTitle: "المسمى الوظيفي / التخصص",
@@ -443,35 +441,35 @@
             photoLbl: "Vesikalık / Profil Fotoğrafı (İsteğe bağlı)",
             delPhoto: "Fotoğrafı Kaldır",
             nameLbl: "Ad Soyad",
-            namePh: "Örn: Hasan Cuma",
+            namePh: "Örn: Mert Kaya",
             titleLbl: "Unvan / Meslek",
-            titlePh: "Örn: Tıbbi Görüntüleme Teknikeri",
+            titlePh: "Örn: Operasyon Uzmanı",
             phoneLbl: "Telefon",
-            phonePh: "05XX XXX XX XX",
+            phonePh: "+90 532 000 11 22",
             emailLbl: "E-posta",
-            emailPh: "ornek@mail.com",
+            emailPh: "mert.kaya@ornek.com",
             locLbl: "Şehir / İlçe",
-            locPh: "Osmaniye, Türkiye",
+            locPh: "Ankara, Türkiye",
             webLbl: "LinkedIn / Web / Portfolyo",
-            webPh: "linkedin.com/in/kullanici",
+            webPh: "linkedin.com/in/mertkaya",
             sumLbl: "Hakkımda / Özet",
-            sumPh: "Kısa kariyer hedefiniz, deneyimleriniz ve öne çıkan özellikleriniz...",
+            sumPh: "Örn: Süreç iyileştirme ve müşteri memnuniyeti odaklı çalışan deneyimli uzman...",
             sec2: "2. İş Deneyimi",
             addExp: "+ Deneyim Ekle",
-            expRolePh: "Pozisyon / Görev",
-            expCompPh: "Kurum / Şirket Adı",
-            expDatePh: "Tarih (Örn: 2025 - 2026)",
-            expDescPh: "Yapılan işler ve sorumluluklar...",
+            expRolePh: "Örn: Mağaza Sorumlusu",
+            expCompPh: "Örn: Anadolu Perakende A.Ş.",
+            expDatePh: "Örn: 2023 - 2025",
+            expDescPh: "Örn: Günlük operasyon takibi, stok planlaması ve ekip koordinasyonu...",
             sec3: "3. Eğitim Bilgileri",
             addEdu: "+ Eğitim Ekle",
-            eduDegPh: "Bölüm / Derece",
-            eduSchPh: "Okul / Üniversite Adı",
-            eduDatePh: "Tarih (Örn: 2022 - 2024)",
+            eduDegPh: "Örn: İşletme Ön Lisans",
+            eduSchPh: "Örn: İstanbul Üniversitesi",
+            eduDatePh: "Örn: 2020 - 2022",
             sec4: "4. Yetenekler ve Ek Bilgiler",
             skillsLbl: "Yetenekler (Virgül ile ayırın)",
-            skillsPh: "Örn: MS Office, Ekip Çalışması, Röntgen, BT",
-            extraLbl: "Sertifikalar / Ek Bilgiler (Askerlik, Ehliyet, Diller vb.)",
-            extraPh: "Örn: Askerlik: Yapıldı | Ehliyet: B Sınıfı | Sertifikalar...",
+            skillsPh: "Örn: MS Office, Stok Yönetimi, İletişim, Raporlama",
+            extraLbl: "Sertifikalar / Ek Bilgiler (Ehliyet, Diller vb.)",
+            extraPh: "Örn: Diller: Türkçe, İngilizce | Ehliyet: B | Sertifikalar...",
             delBtn: "Sil",
             defaultName: "AD SOYAD",
             defaultTitle: "Meslek / Unvan",
@@ -492,35 +490,35 @@
             photoLbl: "Profile / ID Photo (Optional)",
             delPhoto: "Remove Photo",
             nameLbl: "Full Name",
-            namePh: "e.g. Hasan Cuma",
+            namePh: "e.g. Daniel Brooks",
             titleLbl: "Job Title / Profession",
-            titlePh: "e.g. Medical Imaging Technician",
+            titlePh: "e.g. Logistics Coordinator",
             phoneLbl: "Phone",
-            phonePh: "+90 5XX XXX XX XX",
+            phonePh: "+90 541 000 11 22",
             emailLbl: "Email",
-            emailPh: "example@mail.com",
+            emailPh: "daniel.brooks@example.com",
             locLbl: "City / District",
-            locPh: "Osmaniye, Turkey",
+            locPh: "Izmir, Turkey",
             webLbl: "LinkedIn / Website / Portfolio",
-            webPh: "linkedin.com/in/username",
+            webPh: "linkedin.com/in/danielbrooks",
             sumLbl: "Summary / About Me",
-            sumPh: "Brief career objective, experience, and key strengths...",
+            sumPh: "e.g. Detail-oriented coordinator experienced in scheduling, reporting, and cross-team support...",
             sec2: "2. Work Experience",
             addExp: "+ Add Experience",
-            expRolePh: "Role / Position",
-            expCompPh: "Company / Organization",
-            expDatePh: "Dates (e.g. 2025 - 2026)",
-            expDescPh: "Responsibilities and key achievements...",
+            expRolePh: "e.g. Operations Specialist",
+            expCompPh: "e.g. Harbor Logistics Ltd.",
+            expDatePh: "e.g. 2023 - 2025",
+            expDescPh: "e.g. Managed shipment workflows, inventory accuracy, and weekly KPI reports...",
             sec3: "3. Education",
             addEdu: "+ Add Education",
-            eduDegPh: "Degree / Major",
-            eduSchPh: "School / University",
-            eduDatePh: "Dates (e.g. 2022 - 2024)",
+            eduDegPh: "e.g. B.Sc. in Computer Science",
+            eduSchPh: "e.g. Ege University",
+            eduDatePh: "e.g. 2019 - 2023",
             sec4: "4. Skills & Additional Info",
             skillsLbl: "Skills (Separate with commas)",
-            skillsPh: "e.g. MS Office, Teamwork, X-Ray, CT",
-            extraLbl: "Certificates / Additional Info (Military, Driving License, Languages, etc.)",
-            extraPh: "e.g. Military: Completed | License: Class B | Certificates...",
+            skillsPh: "e.g. Spreadsheets, Time Management, Documentation, Teamwork",
+            extraLbl: "Certificates / Additional Info (Languages, Driving License, etc.)",
+            extraPh: "e.g. Languages: English, Turkish | Driving License: Class B...",
             delBtn: "Delete",
             defaultName: "FULL NAME",
             defaultTitle: "Job Title / Profession",
