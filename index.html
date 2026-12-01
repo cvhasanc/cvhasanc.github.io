@@ -3,95 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ücretsiz Online CV Oluşturucu</title>
+    <title>CV Oluşturucu / CV Builder</title>
     <style>
         * { box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             background: #eef2f6;
-            color: #222;
+            color: #1f2937;
         }
         header {
-            background: #1e293b;
+            background: #0f172a;
             color: #fff;
-            padding: 15px 25px;
+            padding: 14px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
         }
         header h1 { margin: 0; font-size: 20px; }
-        .header-btns { display: flex; gap: 10px; }
-        button {
-            padding: 10px 16px;
+        .header-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        button, select.lang-select {
+            padding: 9px 14px;
             border: none;
             border-radius: 6px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 13.5px;
+            font-family: inherit;
+        }
+        .lang-select {
+            background: #1e293b;
+            color: #fff;
+            border: 1px solid #475569;
         }
         .btn-print { background: #10b981; color: #fff; }
         .btn-print:hover { background: #059669; }
         .btn-reset { background: #ef4444; color: #fff; }
-        .btn-add { background: #2563eb; color: #fff; margin-top: 8px; font-size: 13px; padding: 7px 12px; }
-        .btn-del { background: #dc2626; color: #fff; font-size: 12px; padding: 4px 8px; margin-top: 5px; }
+        .btn-reset:hover { background: #dc2626; }
+        .btn-add { background: #2563eb; color: #fff; margin-top: 10px; font-size: 13px; padding: 8px 14px; }
+        .btn-add:hover { background: #1d4ed8; }
+        .btn-del { background: #dc2626; color: #fff; font-size: 12px; padding: 5px 10px; margin-top: 8px; }
+        .btn-photo-del { background: #64748b; color: #fff; font-size: 12px; padding: 5px 10px; margin-top: 6px; }
 
         .privacy-banner {
-            max-width: 1300px;
-            margin: 15px auto 0;
-            padding: 10px 15px;
+            max-width: 1480px;
+            margin: 14px auto 0;
+            padding: 11px 16px;
             background: #ecfdf5;
             border: 1px solid #a7f3d0;
             color: #065f46;
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 13.5px;
         }
 
+        /* تكبير قسم المعلومات وتوازن المساحة */
         .workspace {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            max-width: 1300px;
-            margin: 15px auto 25px;
-            padding: 0 15px;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 22px;
+            max-width: 1480px;
+            margin: 16px auto 28px;
+            padding: 0 16px;
+            align-items: start;
         }
         .editor {
             background: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-            max-height: 85vh;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+            max-height: 88vh;
             overflow-y: auto;
+            font-size: 15px;
         }
         .editor h2 {
-            font-size: 16px;
+            font-size: 17px;
             border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 6px;
-            margin-top: 20px;
+            padding-bottom: 7px;
+            margin-top: 24px;
+            margin-bottom: 12px;
             color: #1e3a8a;
         }
         .editor h2:first-child { margin-top: 0; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px; }
-        input, textarea {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 14px;
-            font-family: inherit;
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin: 10px 0 5px;
+            color: #334155;
         }
-        textarea { resize: vertical; min-height: 65px; }
+        input[type="text"],
+        input[type="email"],
+        input[type="file"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14.5px;
+            font-family: inherit;
+            background: #fff;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+        }
+        textarea { resize: vertical; min-height: 82px; line-height: 1.5; }
         .dynamic-card {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
+            padding: 14px;
+            border-radius: 9px;
+            margin-top: 12px;
+        }
+        .photo-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
             padding: 12px;
+            border-radius: 9px;
+            margin-top: 8px;
+        }
+        .photo-thumb {
+            width: 68px;
+            height: 68px;
             border-radius: 8px;
-            margin-top: 10px;
+            object-fit: cover;
+            border: 1px solid #cbd5e1;
+            display: none;
         }
 
+        /* معاينة السيرة الذاتية A4 */
         .preview-wrapper {
             display: flex;
             justify-content: center;
@@ -101,17 +148,31 @@
             width: 210mm;
             min-height: 297mm;
             padding: 18mm 20mm;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
             color: #1f2937;
             line-height: 1.5;
         }
         .cv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
             border-bottom: 2px solid #1e3a8a;
             padding-bottom: 12px;
             margin-bottom: 16px;
         }
+        .cv-header-main { flex: 1; }
+        .cv-photo {
+            width: 88px;
+            height: 104px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            display: none;
+            flex-shrink: 0;
+        }
         .cv-name {
-            font-size: 26px;
+            font-size: 25px;
             font-weight: 700;
             color: #111827;
             margin: 0;
@@ -124,21 +185,21 @@
             margin: 4px 0 8px;
         }
         .cv-contact {
-            font-size: 13px;
+            font-size: 12.8px;
             color: #4b5563;
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
         }
-        .cv-section { margin-bottom: 16px; }
+        .cv-section { margin-bottom: 15px; }
         .cv-section-title {
-            font-size: 14px;
+            font-size: 13.8px;
             font-weight: 700;
             color: #1e3a8a;
             text-transform: uppercase;
             border-bottom: 1px solid #cbd5e1;
             padding-bottom: 4px;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
             letter-spacing: 0.5px;
         }
         .cv-item { margin-bottom: 10px; }
@@ -146,7 +207,8 @@
             display: flex;
             justify-content: space-between;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13.8px;
+            gap: 10px;
         }
         .cv-item-sub {
             font-size: 13px;
@@ -154,11 +216,11 @@
             font-style: italic;
             margin-bottom: 3px;
         }
-        .cv-text { font-size: 13.5px; margin: 0; white-space: pre-line; }
+        .cv-text { font-size: 13.2px; margin: 0; white-space: pre-line; }
         .skills-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
         }
         .skill-tag {
             background: #eff6ff;
@@ -166,14 +228,18 @@
             border: 1px solid #bfdbfe;
             padding: 3px 10px;
             border-radius: 4px;
-            font-size: 12.5px;
+            font-size: 12.2px;
             font-weight: 600;
         }
 
-        @media (max-width: 950px) {
+        @media (max-width: 1100px) {
             .workspace { grid-template-columns: 1fr; }
             .editor { max-height: none; }
             .cv-page { width: 100%; min-height: auto; padding: 20px; }
+        }
+        @media (max-width: 600px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .cv-header { flex-direction: column-reverse; align-items: flex-start; }
         }
 
         @media print {
@@ -187,103 +253,120 @@
                 padding: 0;
                 margin: 0;
             }
-            @page { size: A4; margin: 15mm; }
+            @page { size: A4; margin: 14mm; }
         }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>Online CV Oluşturucu</h1>
+    <h1 id="uiTitle">Online CV Oluşturucu</h1>
     <div class="header-btns">
-        <button class="btn-print" onclick="window.print()">📄 PDF İndir / Yazdır</button>
-        <button class="btn-reset" onclick="resetForm()">🗑️ Bilgileri Temizle</button>
+        <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
+            <option value="tr">🇹🇷 Türkçe</option>
+            <option value="en">🇬🇧 English</option>
+        </select>
+        <button class="btn-print" id="btnPrint" onclick="window.print()">📄 PDF İndir / Yazdır</button>
+        <button class="btn-reset" id="btnReset" onclick="resetForm()">🗑️ Bilgileri Temizle</button>
     </div>
 </header>
 
-<div class="privacy-banner">
-    🔒 <strong>Gizlilik Güvencesi:</strong> Girdiğiniz bilgiler hiçbir sunucuya gönderilmez ve kaydedilmez; yalnızca kendi tarayıcınızda işlenir. Ortak bilgisayar kullanıyorsanız işiniz bitince <strong>"Bilgileri Temizle"</strong> butonuna basın.
+<div class="privacy-banner" id="privacyBanner">
+    🔒 <strong>Gizlilik Güvencesi:</strong> Girdiğiniz bilgiler ve fotoğraf yalnızca tarayıcınızda işlenir, hiçbir sunucuya gönderilmez. İşiniz bitince <strong>"Bilgileri Temizle"</strong> butonuna basabilirsiniz.
 </div>
 
 <div class="workspace">
     <div class="editor">
-        <h2>1. Kişisel Bilgiler</h2>
+        <h2 id="sec1Title">1. Kişisel Bilgiler</h2>
+
+        <label id="lblPhoto">Vesikalık / Profil Fotoğrafı (İsteğe bağlı)</label>
+        <div class="photo-box">
+            <img id="photoThumb" class="photo-thumb" alt="Preview">
+            <div style="flex:1;">
+                <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
+                <button type="button" class="btn-photo-del" id="btnDelPhoto" onclick="removePhoto()" style="display:none;">Fotoğrafı Kaldır</button>
+            </div>
+        </div>
+
         <div class="grid-2">
             <div>
-                <label>Ad Soyad</label>
+                <label id="lblName">Ad Soyad</label>
                 <input type="text" id="fullName" placeholder="Örn: Ahmet Yılmaz" oninput="updateCV()">
             </div>
             <div>
-                <label>Unvan / Meslek</label>
+                <label id="lblTitle">Unvan / Meslek</label>
                 <input type="text" id="jobTitle" placeholder="Örn: Tıbbi Görüntüleme Teknikeri" oninput="updateCV()">
             </div>
             <div>
-                <label>Telefon</label>
+                <label id="lblPhone">Telefon</label>
                 <input type="text" id="phone" placeholder="05XX XXX XX XX" oninput="updateCV()">
             </div>
             <div>
-                <label>E-posta</label>
+                <label id="lblEmail">E-posta</label>
                 <input type="email" id="email" placeholder="ornek@mail.com" oninput="updateCV()">
             </div>
             <div>
-                <label>Şehir / İlçe</label>
+                <label id="lblLocation">Şehir / İlçe</label>
                 <input type="text" id="location" placeholder="Osmaniye, Türkiye" oninput="updateCV()">
             </div>
             <div>
-                <label>LinkedIn / Web (İsteğe bağlı)</label>
+                <label id="lblWebsite">LinkedIn / Web / Portfolyo</label>
                 <input type="text" id="website" placeholder="linkedin.com/in/kullanici" oninput="updateCV()">
             </div>
         </div>
 
-        <label>Hakkımda / Özet</label>
-        <textarea id="summary" placeholder="Kısa kariyer hedefiniz ve öne çıkan özellikleriniz..." oninput="updateCV()"></textarea>
+        <label id="lblSummary">Hakkımda / Özet</label>
+        <textarea id="summary" placeholder="Kısa kariyer hedefiniz, deneyimleriniz ve öne çıkan özellikleriniz..." oninput="updateCV()"></textarea>
 
-        <h2>2. İş Deneyimi</h2>
+        <h2 id="sec2Title">2. İş Deneyimi</h2>
         <div id="expList"></div>
-        <button class="btn-add" onclick="addExperience()">+ Deneyim Ekle</button>
+        <button type="button" class="btn-add" id="btnAddExp" onclick="addExperience()">+ Deneyim Ekle</button>
 
-        <h2>3. Eğitim Bilgileri</h2>
+        <h2 id="sec3Title">3. Eğitim Bilgileri</h2>
         <div id="eduList"></div>
-        <button class="btn-add" onclick="addEducation()">+ Eğitim Ekle</button>
+        <button type="button" class="btn-add" id="btnAddEdu" onclick="addEducation()">+ Eğitim Ekle</button>
 
-        <h2>4. Yetenekler ve Sertifikalar</h2>
-        <label>Yetenekler (Virgül ile ayırın)</label>
+        <h2 id="sec4Title">4. Yetenekler ve Ek Bilgiler</h2>
+        <label id="lblSkills">Yetenekler (Virgül ile ayırın)</label>
         <input type="text" id="skills" placeholder="Örn: MS Office, Ekip Çalışması, Röntgen, BT" oninput="updateCV()">
 
-        <label>Sertifikalar / Ek Bilgiler (Askerlik, Ehliyet vb.)</label>
-        <textarea id="extra" placeholder="Örn: Askerlik: Yapıldı | Ehliyet: B Sınıfı | BTK Akademi Sertifikası" oninput="updateCV()"></textarea>
+        <label id="lblExtra">Sertifikalar / Ek Bilgiler (Askerlik, Ehliyet, Diller vb.)</label>
+        <textarea id="extra" placeholder="Örn: Askerlik: Yapıldı | Ehliyet: B Sınıfı | Sertifikalar..." oninput="updateCV()"></textarea>
     </div>
 
     <div class="preview-wrapper">
         <div class="cv-page" id="cvPreview">
             <div class="cv-header">
-                <h1 class="cv-name" id="pName">AD SOYAD</h1>
-                <div class="cv-title" id="pTitle">Meslek / Unvan</div>
-                <div class="cv-contact" id="pContact"></div>
+                <div class="cv-header-main">
+                    <h1 class="cv-name" id="pName">AD SOYAD</h1>
+                    <div class="cv-title" id="pTitle">Meslek / Unvan</div>
+                    <div class="cv-contact" id="pContact"></div>
+                </div>
+                <img id="pPhoto" class="cv-photo" alt="CV Photo">
             </div>
 
             <div class="cv-section" id="secSummary" style="display:none;">
-                <div class="cv-section-title">Hakkımda</div>
+                <div class="cv-section-title" id="pSecSummary">Hakkımda</div>
                 <p class="cv-text" id="pSummary"></p>
             </div>
 
             <div class="cv-section" id="secExp" style="display:none;">
-                <div class="cv-section-title">İş Deneyimi</div>
+                <div class="cv-section-title" id="pSecExp">İş Deneyimi</div>
                 <div id="pExp"></div>
             </div>
 
             <div class="cv-section" id="secEdu" style="display:none;">
-                <div class="cv-section-title">Eğitim Bilgileri</div>
+                <div class="cv-section-title" id="pSecEdu">Eğitim Bilgileri</div>
                 <div id="pEdu"></div>
             </div>
 
             <div class="cv-section" id="secSkills" style="display:none;">
-                <div class="cv-section-title">Yetenekler</div>
+                <div class="cv-section-title" id="pSecSkills">Yetenekler</div>
                 <div class="skills-list" id="pSkills"></div>
             </div>
 
             <div class="cv-section" id="secExtra" style="display:none;">
-                <div class="cv-section-title">Sertifikalar ve Ek Bilgiler</div>
+                <div class="cv-section-title" id="pSecExtra">Sertifikalar ve Ek Bilgiler</div>
                 <p class="cv-text" id="pExtra"></p>
             </div>
         </div>
@@ -291,9 +374,202 @@
 </div>
 
 <script>
-    const STORAGE_KEY = "tr_cv_builder_data_v1";
+    const STORAGE_KEY = "cv_builder_pro_v2";
+    let currentLang = "tr";
+    let photoData = "";
     let experiences = [];
     let educations = [];
+
+    const i18n = {
+        tr: {
+            pageTitle: "Online CV Oluşturucu",
+            printBtn: "📄 PDF İndir / Yazdır",
+            resetBtn: "🗑️ Bilgileri Temizle",
+            privacy: `🔒 <strong>Gizlilik Güvencesi:</strong> Girdiğiniz bilgiler ve fotoğraf yalnızca tarayıcınızda işlenir, hiçbir sunucuya gönderilmez. İşiniz bitince <strong>"Bilgileri Temizle"</strong> butonuna basabilirsiniz.`,
+            sec1: "1. Kişisel Bilgiler",
+            photoLbl: "Vesikalık / Profil Fotoğrafı (İsteğe bağlı)",
+            delPhoto: "Fotoğrafı Kaldır",
+            nameLbl: "Ad Soyad",
+            namePh: "Örn: Ahmet Yılmaz",
+            titleLbl: "Unvan / Meslek",
+            titlePh: "Örn: Tıbbi Görüntüleme Teknikeri",
+            phoneLbl: "Telefon",
+            phonePh: "05XX XXX XX XX",
+            emailLbl: "E-posta",
+            emailPh: "ornek@mail.com",
+            locLbl: "Şehir / İlçe",
+            locPh: "Osmaniye, Türkiye",
+            webLbl: "LinkedIn / Web / Portfolyo",
+            webPh: "linkedin.com/in/kullanici",
+            sumLbl: "Hakkımda / Özet",
+            sumPh: "Kısa kariyer hedefiniz, deneyimleriniz ve öne çıkan özellikleriniz...",
+            sec2: "2. İş Deneyimi",
+            addExp: "+ Deneyim Ekle",
+            expRolePh: "Pozisyon / Görev",
+            expCompPh: "Kurum / Şirket Adı",
+            expDatePh: "Tarih (Örn: 2025 - 2026)",
+            expDescPh: "Yapılan işler ve sorumluluklar...",
+            sec3: "3. Eğitim Bilgileri",
+            addEdu: "+ Eğitim Ekle",
+            eduDegPh: "Bölüm / Derece",
+            eduSchPh: "Okul / Üniversite Adı",
+            eduDatePh: "Tarih (Örn: 2022 - 2024)",
+            sec4: "4. Yetenekler ve Ek Bilgiler",
+            skillsLbl: "Yetenekler (Virgül ile ayırın)",
+            skillsPh: "Örn: MS Office, Ekip Çalışması, Röntgen, BT",
+            extraLbl: "Sertifikalar / Ek Bilgiler (Askerlik, Ehliyet, Diller vb.)",
+            extraPh: "Örn: Askerlik: Yapıldı | Ehliyet: B Sınıfı | Sertifikalar...",
+            delBtn: "Sil",
+            defaultName: "AD SOYAD",
+            defaultTitle: "Meslek / Unvan",
+            pSecSummary: "Hakkımda",
+            pSecExp: "İş Deneyimi",
+            pSecEdu: "Eğitim Bilgileri",
+            pSecSkills: "Yetenekler",
+            pSecExtra: "Sertifikalar ve Ek Bilgiler",
+            confirmReset: "Tüm bilgiler ve fotoğraf silinecek, emin misiniz?"
+        },
+        en: {
+            pageTitle: "Online CV Builder",
+            printBtn: "📄 Download PDF / Print",
+            resetBtn: "🗑️ Clear Data",
+            privacy: `🔒 <strong>Privacy Guarantee:</strong> Your entered details and photo are processed locally in your browser only and never sent to any server. Click <strong>"Clear Data"</strong> when you finish.`,
+            sec1: "1. Personal Information",
+            photoLbl: "Profile / ID Photo (Optional)",
+            delPhoto: "Remove Photo",
+            nameLbl: "Full Name",
+            namePh: "e.g. Ahmet Yilmaz",
+            titleLbl: "Job Title / Profession",
+            titlePh: "e.g. Medical Imaging Technician",
+            phoneLbl: "Phone",
+            phonePh: "+90 5XX XXX XX XX",
+            emailLbl: "Email",
+            emailPh: "example@mail.com",
+            locLbl: "City / District",
+            locPh: "Osmaniye, Turkey",
+            webLbl: "LinkedIn / Website / Portfolio",
+            webPh: "linkedin.com/in/username",
+            sumLbl: "Summary / About Me",
+            sumPh: "Brief career objective, experience, and key strengths...",
+            sec2: "2. Work Experience",
+            addExp: "+ Add Experience",
+            expRolePh: "Role / Position",
+            expCompPh: "Company / Organization",
+            expDatePh: "Dates (e.g. 2025 - 2026)",
+            expDescPh: "Responsibilities and key achievements...",
+            sec3: "3. Education",
+            addEdu: "+ Add Education",
+            eduDegPh: "Degree / Major",
+            eduSchPh: "School / University",
+            eduDatePh: "Dates (e.g. 2022 - 2024)",
+            sec4: "4. Skills & Additional Info",
+            skillsLbl: "Skills (Separate with commas)",
+            skillsPh: "e.g. MS Office, Teamwork, X-Ray, CT",
+            extraLbl: "Certificates / Additional Info (Military, Driving License, Languages, etc.)",
+            extraPh: "e.g. Military: Completed | License: Class B | Certificates...",
+            delBtn: "Delete",
+            defaultName: "FULL NAME",
+            defaultTitle: "Job Title / Profession",
+            pSecSummary: "Summary",
+            pSecExp: "Work Experience",
+            pSecEdu: "Education",
+            pSecSkills: "Skills",
+            pSecExtra: "Certificates & Additional Info",
+            confirmReset: "All data and photo will be deleted. Are you sure?"
+        }
+    };
+
+    function applyTranslations() {
+        const t = i18n[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = t.pageTitle;
+        document.getElementById("uiTitle").textContent = t.pageTitle;
+        document.getElementById("btnPrint").textContent = t.printBtn;
+        document.getElementById("btnReset").textContent = t.resetBtn;
+        document.getElementById("privacyBanner").innerHTML = t.privacy;
+
+        document.getElementById("sec1Title").textContent = t.sec1;
+        document.getElementById("lblPhoto").textContent = t.photoLbl;
+        document.getElementById("btnDelPhoto").textContent = t.delPhoto;
+
+        document.getElementById("lblName").textContent = t.nameLbl;
+        document.getElementById("fullName").placeholder = t.namePh;
+        document.getElementById("lblTitle").textContent = t.titleLbl;
+        document.getElementById("jobTitle").placeholder = t.titlePh;
+        document.getElementById("lblPhone").textContent = t.phoneLbl;
+        document.getElementById("phone").placeholder = t.phonePh;
+        document.getElementById("lblEmail").textContent = t.emailLbl;
+        document.getElementById("email").placeholder = t.emailPh;
+        document.getElementById("lblLocation").textContent = t.locLbl;
+        document.getElementById("location").placeholder = t.locPh;
+        document.getElementById("lblWebsite").textContent = t.webLbl;
+        document.getElementById("website").placeholder = t.webPh;
+        document.getElementById("lblSummary").textContent = t.sumLbl;
+        document.getElementById("summary").placeholder = t.sumPh;
+
+        document.getElementById("sec2Title").textContent = t.sec2;
+        document.getElementById("btnAddExp").textContent = t.addExp;
+        document.getElementById("sec3Title").textContent = t.sec3;
+        document.getElementById("btnAddEdu").textContent = t.addEdu;
+
+        document.getElementById("sec4Title").textContent = t.sec4;
+        document.getElementById("lblSkills").textContent = t.skillsLbl;
+        document.getElementById("skills").placeholder = t.skillsPh;
+        document.getElementById("lblExtra").textContent = t.extraLbl;
+        document.getElementById("extra").placeholder = t.extraPh;
+
+        document.getElementById("pSecSummary").textContent = t.pSecSummary;
+        document.getElementById("pSecExp").textContent = t.pSecExp;
+        document.getElementById("pSecEdu").textContent = t.pSecEdu;
+        document.getElementById("pSecSkills").textContent = t.pSecSkills;
+        document.getElementById("pSecExtra").textContent = t.pSecExtra;
+    }
+
+    function changeLang(lang) {
+        currentLang = lang;
+        applyTranslations();
+        renderInputs();
+        updateCV();
+    }
+
+    function handlePhotoUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            photoData = e.target.result;
+            updatePhotoUI();
+            updateCV();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removePhoto() {
+        photoData = "";
+        document.getElementById("photoInput").value = "";
+        updatePhotoUI();
+        updateCV();
+    }
+
+    function updatePhotoUI() {
+        const thumb = document.getElementById("photoThumb");
+        const delBtn = document.getElementById("btnDelPhoto");
+        const cvPhoto = document.getElementById("pPhoto");
+
+        if (photoData) {
+            thumb.src = photoData;
+            thumb.style.display = "block";
+            delBtn.style.display = "inline-block";
+            cvPhoto.src = photoData;
+            cvPhoto.style.display = "block";
+        } else {
+            thumb.src = "";
+            thumb.style.display = "none";
+            delBtn.style.display = "none";
+            cvPhoto.src = "";
+            cvPhoto.style.display = "none";
+        }
+    }
 
     function addExperience(data = { role: "", company: "", date: "", desc: "" }) {
         experiences.push(data);
@@ -320,18 +596,19 @@
     }
 
     function renderInputs() {
+        const t = i18n[currentLang];
         const expContainer = document.getElementById("expList");
         expContainer.innerHTML = "";
         experiences.forEach((exp, i) => {
             expContainer.innerHTML += `
                 <div class="dynamic-card">
                     <div class="grid-2">
-                        <input type="text" placeholder="Pozisyon / Görev" value="${exp.role}" oninput="experiences[${i}].role=this.value; updateCV()">
-                        <input type="text" placeholder="Kurum / Şirket Adı" value="${exp.company}" oninput="experiences[${i}].company=this.value; updateCV()">
+                        <input type="text" placeholder="${t.expRolePh}" value="${exp.role}" oninput="experiences[${i}].role=this.value; updateCV()">
+                        <input type="text" placeholder="${t.expCompPh}" value="${exp.company}" oninput="experiences[${i}].company=this.value; updateCV()">
                     </div>
-                    <input type="text" style="margin-top:8px;" placeholder="Tarih (Örn: 2025 - 2026)" value="${exp.date}" oninput="experiences[${i}].date=this.value; updateCV()">
-                    <textarea style="margin-top:8px;" placeholder="Yapılan işler ve sorumluluklar..." oninput="experiences[${i}].desc=this.value; updateCV()">${exp.desc}</textarea>
-                    <button class="btn-del" onclick="removeExperience(${i})">Sil</button>
+                    <input type="text" style="margin-top:10px;" placeholder="${t.expDatePh}" value="${exp.date}" oninput="experiences[${i}].date=this.value; updateCV()">
+                    <textarea style="margin-top:10px;" placeholder="${t.expDescPh}" oninput="experiences[${i}].desc=this.value; updateCV()">${exp.desc}</textarea>
+                    <button type="button" class="btn-del" onclick="removeExperience(${i})">${t.delBtn}</button>
                 </div>
             `;
         });
@@ -342,17 +619,18 @@
             eduContainer.innerHTML += `
                 <div class="dynamic-card">
                     <div class="grid-2">
-                        <input type="text" placeholder="Bölüm / Derece" value="${edu.degree}" oninput="educations[${i}].degree=this.value; updateCV()">
-                        <input type="text" placeholder="Okul / Üniversite Adı" value="${edu.school}" oninput="educations[${i}].school=this.value; updateCV()">
+                        <input type="text" placeholder="${t.eduDegPh}" value="${edu.degree}" oninput="educations[${i}].degree=this.value; updateCV()">
+                        <input type="text" placeholder="${t.eduSchPh}" value="${edu.school}" oninput="educations[${i}].school=this.value; updateCV()">
                     </div>
-                    <input type="text" style="margin-top:8px;" placeholder="Mezuniyet Yılı (Örn: 2022 - 2024)" value="${edu.date}" oninput="educations[${i}].date=this.value; updateCV()">
-                    <button class="btn-del" onclick="removeEducation(${i})">Sil</button>
+                    <input type="text" style="margin-top:10px;" placeholder="${t.eduDatePh}" value="${edu.date}" oninput="educations[${i}].date=this.value; updateCV()">
+                    <button type="button" class="btn-del" onclick="removeEducation(${i})">${t.delBtn}</button>
                 </div>
             `;
         });
     }
 
     function updateCV() {
+        const t = i18n[currentLang];
         const fullName = document.getElementById("fullName").value.trim();
         const jobTitle = document.getElementById("jobTitle").value.trim();
         const phone = document.getElementById("phone").value.trim();
@@ -363,8 +641,8 @@
         const skills = document.getElementById("skills").value.trim();
         const extra = document.getElementById("extra").value.trim();
 
-        document.getElementById("pName").textContent = fullName || "AD SOYAD";
-        document.getElementById("pTitle").textContent = jobTitle || "Meslek / Unvan";
+        document.getElementById("pName").textContent = fullName || t.defaultName;
+        document.getElementById("pTitle").textContent = jobTitle || t.defaultTitle;
 
         const contacts = [phone, email, location, website].filter(Boolean);
         document.getElementById("pContact").innerHTML = contacts.map(c => `<span>• ${c}</span>`).join("");
@@ -372,7 +650,7 @@
         document.getElementById("secSummary").style.display = summary ? "block" : "none";
         document.getElementById("pSummary").textContent = summary;
 
-        const validExp = experiences.filter(e => e.role || e.company);
+        const validExp = experiences.filter(e => e.role || e.company || e.desc);
         document.getElementById("secExp").style.display = validExp.length ? "block" : "none";
         document.getElementById("pExp").innerHTML = validExp.map(e => `
             <div class="cv-item">
@@ -385,7 +663,7 @@
             </div>
         `).join("");
 
-        const validEdu = educations.filter(e => e.degree || e.school);
+        const validEdu = educations.filter(e => e.degree || e.school || e.date);
         document.getElementById("secEdu").style.display = validEdu.length ? "block" : "none";
         document.getElementById("pEdu").innerHTML = validEdu.map(e => `
             <div class="cv-item">
@@ -404,15 +682,27 @@
         document.getElementById("secExtra").style.display = extra ? "block" : "none";
         document.getElementById("pExtra").textContent = extra;
 
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            fullName, jobTitle, phone, email, location, website, summary, skills, extra, experiences, educations
-        }));
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                currentLang, photoData, fullName, jobTitle, phone, email, location, website,
+                summary, skills, extra, experiences, educations
+            }));
+        } catch (err) {
+            // إذا كانت الصورة كبيرة جداً قد يمتلئ localStorage، فنحفظ باقي البيانات دون تعطل الصفحة
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                currentLang, photoData: "", fullName, jobTitle, phone, email, location, website,
+                summary, skills, extra, experiences, educations
+            }));
+        }
     }
 
     function loadSavedData() {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
             const d = JSON.parse(raw);
+            currentLang = d.currentLang || "tr";
+            document.getElementById("langSelect").value = currentLang;
+            photoData = d.photoData || "";
             document.getElementById("fullName").value = d.fullName || "";
             document.getElementById("jobTitle").value = d.jobTitle || "";
             document.getElementById("phone").value = d.phone || "";
@@ -427,12 +717,15 @@
         }
         if (experiences.length === 0) experiences.push({ role: "", company: "", date: "", desc: "" });
         if (educations.length === 0) educations.push({ degree: "", school: "", date: "" });
+
+        applyTranslations();
+        updatePhotoUI();
         renderInputs();
         updateCV();
     }
 
     function resetForm() {
-        if (!confirm("Tüm bilgiler silinecek, emin misiniz?")) return;
+        if (!confirm(i18n[currentLang].confirmReset)) return;
         localStorage.removeItem(STORAGE_KEY);
         location.reload();
     }
