@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV Oluşturucu / CV Builder</title>
+    <title>منشئ السيرة الذاتية - CV Oluşturucu - CV Builder</title>
     <style>
         * { box-sizing: border-box; }
         body {
@@ -48,7 +48,7 @@
         .btn-photo-del { background: #64748b; color: #fff; font-size: 12px; padding: 5px 10px; margin-top: 6px; }
 
         .privacy-banner {
-            max-width: 1480px;
+            max-width: 1500px;
             margin: 14px auto 0;
             padding: 11px 16px;
             background: #ecfdf5;
@@ -58,12 +58,12 @@
             font-size: 13.5px;
         }
 
-        /* تكبير قسم المعلومات وتوازن المساحة */
+        /* تكبير قسم المعلومات وتوسيع المساحة */
         .workspace {
             display: grid;
-            grid-template-columns: 1.25fr 1fr;
+            grid-template-columns: 1.3fr 1fr;
             gap: 22px;
-            max-width: 1480px;
+            max-width: 1500px;
             margin: 16px auto 28px;
             padding: 0 16px;
             align-items: start;
@@ -111,7 +111,7 @@
             border-color: #2563eb;
             box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
         }
-        textarea { resize: vertical; min-height: 82px; line-height: 1.5; }
+        textarea { resize: vertical; min-height: 85px; line-height: 1.55; }
         .dynamic-card {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
@@ -130,8 +130,8 @@
             margin-top: 8px;
         }
         .photo-thumb {
-            width: 68px;
-            height: 68px;
+            width: 70px;
+            height: 70px;
             border-radius: 8px;
             object-fit: cover;
             border: 1px solid #cbd5e1;
@@ -176,8 +176,8 @@
             font-weight: 700;
             color: #111827;
             margin: 0;
-            text-transform: uppercase;
         }
+        .cv-page[dir="ltr"] .cv-name { text-transform: uppercase; }
         .cv-title {
             font-size: 15px;
             color: #1e3a8a;
@@ -193,13 +193,15 @@
         }
         .cv-section { margin-bottom: 15px; }
         .cv-section-title {
-            font-size: 13.8px;
+            font-size: 14px;
             font-weight: 700;
             color: #1e3a8a;
-            text-transform: uppercase;
             border-bottom: 1px solid #cbd5e1;
             padding-bottom: 4px;
             margin-bottom: 9px;
+        }
+        .cv-page[dir="ltr"] .cv-section-title {
+            text-transform: uppercase;
             letter-spacing: 0.5px;
         }
         .cv-item { margin-bottom: 10px; }
@@ -260,113 +262,114 @@
 <body>
 
 <header>
-    <h1 id="uiTitle">Online CV Oluşturucu</h1>
+    <h1 id="uiTitle">منشئ السيرة الذاتية</h1>
     <div class="header-btns">
         <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
+            <option value="ar">🇸🇦 العربية</option>
             <option value="tr">🇹🇷 Türkçe</option>
             <option value="en">🇬🇧 English</option>
         </select>
-        <button class="btn-print" id="btnPrint" onclick="window.print()">📄 PDF İndir / Yazdır</button>
-        <button class="btn-reset" id="btnReset" onclick="resetForm()">🗑️ Bilgileri Temizle</button>
+        <button type="button" class="btn-print" id="btnPrint" onclick="window.print()">📄 تحميل PDF / طباعة</button>
+        <button type="button" class="btn-reset" id="btnReset" onclick="resetForm()">🗑️ مسح البيانات</button>
     </div>
 </header>
 
 <div class="privacy-banner" id="privacyBanner">
-    🔒 <strong>Gizlilik Güvencesi:</strong> Girdiğiniz bilgiler ve fotoğraf yalnızca tarayıcınızda işlenir, hiçbir sunucuya gönderilmez. İşiniz bitince <strong>"Bilgileri Temizle"</strong> butonuna basabilirsiniz.
+    🔒 <strong>ضمان الخصوصية:</strong> البيانات والصورة التي تدخلها تُعالج محلياً داخل متصفحك فقط ولا يتم إرسالها أو حفظها على أي خادم خارجي. عند الانتهاء يمكنك الضغط على <strong>"مسح البيانات"</strong>.
 </div>
 
 <div class="workspace">
     <div class="editor">
-        <h2 id="sec1Title">1. Kişisel Bilgiler</h2>
+        <h2 id="sec1Title">1. المعلومات الشخصية</h2>
 
-        <label id="lblPhoto">Vesikalık / Profil Fotoğrafı (İsteğe bağlı)</label>
+        <label id="lblPhoto">الصورة الشخصية (اختياري)</label>
         <div class="photo-box">
-            <img id="photoThumb" class="photo-thumb" alt="Preview">
+            <img id="photoThumb" class="photo-thumb" alt="معاينة الصورة">
             <div style="flex:1;">
                 <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
-                <button type="button" class="btn-photo-del" id="btnDelPhoto" onclick="removePhoto()" style="display:none;">Fotoğrafı Kaldır</button>
+                <button type="button" class="btn-photo-del" id="btnDelPhoto" onclick="removePhoto()" style="display:none;">إزالة الصورة</button>
             </div>
         </div>
 
         <div class="grid-2">
             <div>
-                <label id="lblName">Ad Soyad</label>
-                <input type="text" id="fullName" placeholder="Örn: Ahmet Yılmaz" oninput="updateCV()">
+                <label id="lblName">الاسم الكامل</label>
+                <input type="text" id="fullName" placeholder="مثال: حسن جمعة" oninput="updateCV()">
             </div>
             <div>
-                <label id="lblTitle">Unvan / Meslek</label>
-                <input type="text" id="jobTitle" placeholder="Örn: Tıbbi Görüntüleme Teknikeri" oninput="updateCV()">
+                <label id="lblTitle">المسمى الوظيفي / التخصص</label>
+                <input type="text" id="jobTitle" placeholder="مثال: فني تصوير طبي" oninput="updateCV()">
             </div>
             <div>
-                <label id="lblPhone">Telefon</label>
+                <label id="lblPhone">رقم الهاتف</label>
                 <input type="text" id="phone" placeholder="05XX XXX XX XX" oninput="updateCV()">
             </div>
             <div>
-                <label id="lblEmail">E-posta</label>
-                <input type="email" id="email" placeholder="ornek@mail.com" oninput="updateCV()">
+                <label id="lblEmail">البريد الإلكتروني</label>
+                <input type="email" id="email" placeholder="example@mail.com" oninput="updateCV()">
             </div>
             <div>
-                <label id="lblLocation">Şehir / İlçe</label>
-                <input type="text" id="location" placeholder="Osmaniye, Türkiye" oninput="updateCV()">
+                <label id="lblLocation">المدينة / المنطقة</label>
+                <input type="text" id="location" placeholder="العثمانية، تركيا" oninput="updateCV()">
             </div>
             <div>
-                <label id="lblWebsite">LinkedIn / Web / Portfolyo</label>
-                <input type="text" id="website" placeholder="linkedin.com/in/kullanici" oninput="updateCV()">
+                <label id="lblWebsite">لينكدإن / موقع / معرض أعمال</label>
+                <input type="text" id="website" placeholder="linkedin.com/in/username" oninput="updateCV()">
             </div>
         </div>
 
-        <label id="lblSummary">Hakkımda / Özet</label>
-        <textarea id="summary" placeholder="Kısa kariyer hedefiniz, deneyimleriniz ve öne çıkan özellikleriniz..." oninput="updateCV()"></textarea>
+        <label id="lblSummary">نبذة تعريفية / ملخص</label>
+        <textarea id="summary" placeholder="اكتب نبذة مختصرة عن هدفك المهني، خبراتك، وأبرز نقاط القوة لديك..." oninput="updateCV()"></textarea>
 
-        <h2 id="sec2Title">2. İş Deneyimi</h2>
+        <h2 id="sec2Title">2. الخبرات العملية</h2>
         <div id="expList"></div>
-        <button type="button" class="btn-add" id="btnAddExp" onclick="addExperience()">+ Deneyim Ekle</button>
+        <button type="button" class="btn-add" id="btnAddExp" onclick="addExperience()">+ إضافة خبرة</button>
 
-        <h2 id="sec3Title">3. Eğitim Bilgileri</h2>
+        <h2 id="sec3Title">3. التعليم والمؤهلات</h2>
         <div id="eduList"></div>
-        <button type="button" class="btn-add" id="btnAddEdu" onclick="addEducation()">+ Eğitim Ekle</button>
+        <button type="button" class="btn-add" id="btnAddEdu" onclick="addEducation()">+ إضافة مؤهل تعليمي</button>
 
-        <h2 id="sec4Title">4. Yetenekler ve Ek Bilgiler</h2>
-        <label id="lblSkills">Yetenekler (Virgül ile ayırın)</label>
-        <input type="text" id="skills" placeholder="Örn: MS Office, Ekip Çalışması, Röntgen, BT" oninput="updateCV()">
+        <h2 id="sec4Title">4. المهارات والمعلومات الإضافية</h2>
+        <label id="lblSkills">المهارات (افصل بينها بفاصلة)</label>
+        <input type="text" id="skills" placeholder="مثال: العمل الجماعي، أوفيس، الأشعة السينية، التصوير الطبقي" oninput="updateCV()">
 
-        <label id="lblExtra">Sertifikalar / Ek Bilgiler (Askerlik, Ehliyet, Diller vb.)</label>
-        <textarea id="extra" placeholder="Örn: Askerlik: Yapıldı | Ehliyet: B Sınıfı | Sertifikalar..." oninput="updateCV()"></textarea>
+        <label id="lblExtra">الشهادات / معلومات إضافية (الخدمة العسكرية، رخصة القيادة، اللغات...)</label>
+        <textarea id="extra" placeholder="مثال: الخدمة العسكرية: مكتملة | رخصة قيادة: فئة B | الشهادات..." oninput="updateCV()"></textarea>
     </div>
 
     <div class="preview-wrapper">
-        <div class="cv-page" id="cvPreview">
+        <div class="cv-page" id="cvPreview" dir="rtl">
             <div class="cv-header">
                 <div class="cv-header-main">
-                    <h1 class="cv-name" id="pName">AD SOYAD</h1>
-                    <div class="cv-title" id="pTitle">Meslek / Unvan</div>
+                    <h1 class="cv-name" id="pName">الاسم الكامل</h1>
+                    <div class="cv-title" id="pTitle">المسمى الوظيفي / التخصص</div>
                     <div class="cv-contact" id="pContact"></div>
                 </div>
-                <img id="pPhoto" class="cv-photo" alt="CV Photo">
+                <img id="pPhoto" class="cv-photo" alt="صورة السيرة الذاتية">
             </div>
 
             <div class="cv-section" id="secSummary" style="display:none;">
-                <div class="cv-section-title" id="pSecSummary">Hakkımda</div>
+                <div class="cv-section-title" id="pSecSummary">نبذة تعريفية</div>
                 <p class="cv-text" id="pSummary"></p>
             </div>
 
             <div class="cv-section" id="secExp" style="display:none;">
-                <div class="cv-section-title" id="pSecExp">İş Deneyimi</div>
+                <div class="cv-section-title" id="pSecExp">الخبرات العملية</div>
                 <div id="pExp"></div>
             </div>
 
             <div class="cv-section" id="secEdu" style="display:none;">
-                <div class="cv-section-title" id="pSecEdu">Eğitim Bilgileri</div>
+                <div class="cv-section-title" id="pSecEdu">التعليم والمؤهلات</div>
                 <div id="pEdu"></div>
             </div>
 
             <div class="cv-section" id="secSkills" style="display:none;">
-                <div class="cv-section-title" id="pSecSkills">Yetenekler</div>
+                <div class="cv-section-title" id="pSecSkills">المهارات</div>
                 <div class="skills-list" id="pSkills"></div>
             </div>
 
             <div class="cv-section" id="secExtra" style="display:none;">
-                <div class="cv-section-title" id="pSecExtra">Sertifikalar ve Ek Bilgiler</div>
+                <div class="cv-section-title" id="pSecExtra">الشهادات والمعلومات الإضافية</div>
                 <p class="cv-text" id="pExtra"></p>
             </div>
         </div>
@@ -374,14 +377,64 @@
 </div>
 
 <script>
-    const STORAGE_KEY = "cv_builder_pro_v2";
-    let currentLang = "tr";
+    const STORAGE_KEY = "cv_builder_tr_ar_en_v3";
+    let currentLang = "ar";
     let photoData = "";
     let experiences = [];
     let educations = [];
 
     const i18n = {
+        ar: {
+            dir: "rtl",
+            pageTitle: "منشئ السيرة الذاتية",
+            printBtn: "📄 تحميل PDF / طباعة",
+            resetBtn: "🗑️ مسح البيانات",
+            privacy: `🔒 <strong>ضمان الخصوصية:</strong> البيانات والصورة التي تدخلها تُعالج محلياً داخل متصفحك فقط ولا يتم إرسالها أو حفظها على أي خادم خارجي. عند الانتهاء يمكنك الضغط على <strong>"مسح البيانات"</strong>.`,
+            sec1: "1. المعلومات الشخصية",
+            photoLbl: "الصورة الشخصية (اختياري)",
+            delPhoto: "إزالة الصورة",
+            nameLbl: "الاسم الكامل",
+            namePh: "مثال: حسن جمعة",
+            titleLbl: "المسمى الوظيفي / التخصص",
+            titlePh: "مثال: فني تصوير طبي",
+            phoneLbl: "رقم الهاتف",
+            phonePh: "05XX XXX XX XX",
+            emailLbl: "البريد الإلكتروني",
+            emailPh: "example@mail.com",
+            locLbl: "المدينة / المنطقة",
+            locPh: "العثمانية، تركيا",
+            webLbl: "لينكدإن / موقع / معرض أعمال",
+            webPh: "linkedin.com/in/username",
+            sumLbl: "نبذة تعريفية / ملخص",
+            sumPh: "اكتب نبذة مختصرة عن هدفك المهني، خبراتك، وأبرز نقاط القوة لديك...",
+            sec2: "2. الخبرات العملية",
+            addExp: "+ إضافة خبرة",
+            expRolePh: "المسمى الوظيفي / الدور",
+            expCompPh: "اسم الشركة / المؤسسة",
+            expDatePh: "الفترة (مثال: 2025 - 2026)",
+            expDescPh: "المهام والمسؤوليات والإنجازات...",
+            sec3: "3. التعليم والمؤهلات",
+            addEdu: "+ إضافة مؤهل تعليمي",
+            eduDegPh: "التخصص / الدرجة العلمية",
+            eduSchPh: "اسم المدرسة / الجامعة",
+            eduDatePh: "الفترة (مثال: 2022 - 2024)",
+            sec4: "4. المهارات والمعلومات الإضافية",
+            skillsLbl: "المهارات (افصل بينها بفاصلة)",
+            skillsPh: "مثال: العمل الجماعي، أوفيس، الأشعة السينية، التصوير الطبقي",
+            extraLbl: "الشهادات / معلومات إضافية (الخدمة العسكرية، رخصة القيادة، اللغات...)",
+            extraPh: "مثال: الخدمة العسكرية: مكتملة | رخصة قيادة: فئة B | الشهادات...",
+            delBtn: "حذف",
+            defaultName: "الاسم الكامل",
+            defaultTitle: "المسمى الوظيفي / التخصص",
+            pSecSummary: "نبذة تعريفية",
+            pSecExp: "الخبرات العملية",
+            pSecEdu: "التعليم والمؤهلات",
+            pSecSkills: "المهارات",
+            pSecExtra: "الشهادات والمعلومات الإضافية",
+            confirmReset: "سيتم حذف جميع البيانات والصورة، هل أنت متأكد؟"
+        },
         tr: {
+            dir: "ltr",
             pageTitle: "Online CV Oluşturucu",
             printBtn: "📄 PDF İndir / Yazdır",
             resetBtn: "🗑️ Bilgileri Temizle",
@@ -390,7 +443,7 @@
             photoLbl: "Vesikalık / Profil Fotoğrafı (İsteğe bağlı)",
             delPhoto: "Fotoğrafı Kaldır",
             nameLbl: "Ad Soyad",
-            namePh: "Örn: Ahmet Yılmaz",
+            namePh: "Örn: Hasan Cuma",
             titleLbl: "Unvan / Meslek",
             titlePh: "Örn: Tıbbi Görüntüleme Teknikeri",
             phoneLbl: "Telefon",
@@ -430,6 +483,7 @@
             confirmReset: "Tüm bilgiler ve fotoğraf silinecek, emin misiniz?"
         },
         en: {
+            dir: "ltr",
             pageTitle: "Online CV Builder",
             printBtn: "📄 Download PDF / Print",
             resetBtn: "🗑️ Clear Data",
@@ -438,7 +492,7 @@
             photoLbl: "Profile / ID Photo (Optional)",
             delPhoto: "Remove Photo",
             nameLbl: "Full Name",
-            namePh: "e.g. Ahmet Yilmaz",
+            namePh: "e.g. Hasan Cuma",
             titleLbl: "Job Title / Profession",
             titlePh: "e.g. Medical Imaging Technician",
             phoneLbl: "Phone",
@@ -482,6 +536,9 @@
     function applyTranslations() {
         const t = i18n[currentLang];
         document.documentElement.lang = currentLang;
+        document.documentElement.dir = t.dir;
+        document.getElementById("cvPreview").setAttribute("dir", t.dir);
+
         document.title = t.pageTitle;
         document.getElementById("uiTitle").textContent = t.pageTitle;
         document.getElementById("btnPrint").textContent = t.printBtn;
@@ -688,7 +745,6 @@
                 summary, skills, extra, experiences, educations
             }));
         } catch (err) {
-            // إذا كانت الصورة كبيرة جداً قد يمتلئ localStorage، فنحفظ باقي البيانات دون تعطل الصفحة
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
                 currentLang, photoData: "", fullName, jobTitle, phone, email, location, website,
                 summary, skills, extra, experiences, educations
@@ -700,7 +756,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
             const d = JSON.parse(raw);
-            currentLang = d.currentLang || "tr";
+            currentLang = d.currentLang || "ar";
             document.getElementById("langSelect").value = currentLang;
             photoData = d.photoData || "";
             document.getElementById("fullName").value = d.fullName || "";
