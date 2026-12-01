@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ücretsiz Online CV Oluþturucu</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: #eef2f6;
+            color: #222;
+        }
+        header {
+            background: #1e293b;
+            color: #fff;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        header h1 { margin: 0; font-size: 20px; }
+        .header-btns { display: flex; gap: 10px; }
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .btn-print { background: #10b981; color: #fff; }
+        .btn-print:hover { background: #059669; }
+        .btn-reset { background: #ef4444; color: #fff; }
+        .btn-add { background: #2563eb; color: #fff; margin-top: 8px; font-size: 13px; padding: 7px 12px; }
+        .btn-del { background: #dc2626; color: #fff; font-size: 12px; padding: 4px 8px; margin-top: 5px; }
+
+        .privacy-banner {
+            max-width: 1300px;
+            margin: 15px auto 0;
+            padding: 10px 15px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 1300px;
+            margin: 15px auto 25px;
+            padding: 0 15px;
+        }
+        .editor {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .editor h2 {
+            font-size: 16px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 6px;
+            margin-top: 20px;
+            color: #1e3a8a;
+        }
+        .editor h2:first-child { margin-top: 0; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px; }
+        input, textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        textarea { resize: vertical; min-height: 65px; }
+        .dynamic-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .preview-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+        .cv-page {
+            background: #fff;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 18mm 20mm;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: #1f2937;
+            line-height: 1.5;
+        }
+        .cv-header {
+            border-bottom: 2px solid #1e3a8a;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .cv-name {
+            font-size: 26px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .cv-title {
+            font-size: 15px;
+            color: #1e3a8a;
+            font-weight: 600;
+            margin: 4px 0 8px;
+        }
+        .cv-contact {
+            font-size: 13px;
+            color: #4b5563;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .cv-section { margin-bottom: 16px; }
+        .cv-section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e3a8a;
+            text-transform: uppercase;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 4px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .cv-item { margin-bottom: 10px; }
+        .cv-item-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cv-item-sub {
+            font-size: 13px;
+            color: #4b5563;
+            font-style: italic;
+            margin-bottom: 3px;
+        }
+        .cv-text { font-size: 13.5px; margin: 0; white-space: pre-line; }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .skill-tag {
+            background: #eff6ff;
+            color: #1e3a8a;
+            border: 1px solid #bfdbfe;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 950px) {
+            .workspace { grid-template-columns: 1fr; }
+            .editor { max-height: none; }
+            .cv-page { width: 100%; min-height: auto; padding: 20px; }
+        }
+
+        @media print {
+            body { background: #fff; }
+            header, .editor, .privacy-banner { display: none !important; }
+            .workspace { display: block; margin: 0; padding: 0; }
+            .cv-page {
+                box-shadow: none;
+                width: 100%;
+                min-height: auto;
+                padding: 0;
+                margin: 0;
+            }
+            @page { size: A4; margin: 15mm; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Online CV Oluþturucu</h1>
+    <div class="header-btns">
+        <button class="btn-print" onclick="window.print()">?? PDF Ýndir / Yazdýr</button>
+        <button class="btn-reset" onclick="resetForm()">??? Bilgileri Temizle</button>
+    </div>
+</header>
+
+<div class="privacy-banner">
+    ?? <strong>Gizlilik Güvencesi:</strong> Girdiðiniz bilgiler hiçbir sunucuya gönderilmez ve kaydedilmez; yalnýzca kendi tarayýcýnýzda iþlenir. Ortak bilgisayar kullanýyorsanýz iþiniz bitince <strong>"Bilgileri Temizle"</strong> butonuna basýn.
+</div>
+
+<div class="workspace">
+    <div class="editor">
+        <h2>1. Kiþisel Bilgiler</h2>
+        <div class="grid-2">
+            <div>
+                <label>Ad Soyad</label>
+                <input type="text" id="fullName" placeholder="Örn: Ahmet Yýlmaz" oninput="updateCV()">
+            </div>
+            <div>
+                <label>Unvan / Meslek</label>
+                <input type="text" id="jobTitle" placeholder="Örn: Týbbi Görüntüleme Teknikeri" oninput="updateCV()">
+            </div>
+            <div>
+                <label>Telefon</label>
+                <input type="text" id="phone" placeholder="05XX XXX XX XX" oninput="updateCV()">
+            </div>
+            <div>
+                <label>E-posta</label>
+                <input type="email" id="email" placeholder="ornek@mail.com" oninput="updateCV()">
+            </div>
+            <div>
+                <label>Þehir / Ýlçe</label>
+                <input type="text" id="location" placeholder="Osmaniye, Türkiye" oninput="updateCV()">
+            </div>
+            <div>
+                <label>LinkedIn / Web (Ýsteðe baðlý)</label>
+                <input type="text" id="website" placeholder="linkedin.com/in/kullanici" oninput="updateCV()">
+            </div>
+        </div>
+
+        <label>Hakkýmda / Özet</label>
+        <textarea id="summary" placeholder="Kýsa kariyer hedefiniz ve öne çýkan özellikleriniz..." oninput="updateCV()"></textarea>
+
+        <h2>2. Ýþ Deneyimi</h2>
+        <div id="expList"></div>
+        <button class="btn-add" onclick="addExperience()">+ Deneyim Ekle</button>
+
+        <h2>3. Eðitim Bilgileri</h2>
+        <div id="eduList"></div>
+        <button class="btn-add" onclick="addEducation()">+ Eðitim Ekle</button>
+
+        <h2>4. Yetenekler ve Sertifikalar</h2>
+        <label>Yetenekler (Virgül ile ayýrýn)</label>
+        <input type="text" id="skills" placeholder="Örn: MS Office, Ekip Çalýþmasý, Röntgen, BT" oninput="updateCV()">
+
+        <label>Sertifikalar / Ek Bilgiler (Askerlik, Ehliyet vb.)</label>
+        <textarea id="extra" placeholder="Örn: Askerlik: Yapýldý | Ehliyet: B Sýnýfý | BTK Akademi Sertifikasý" oninput="updateCV()"></textarea>
+    </div>
+
+    <div class="preview-wrapper">
+        <div class="cv-page" id="cvPreview">
+            <div class="cv-header">
+                <h1 class="cv-name" id="pName">AD SOYAD</h1>
+                <div class="cv-title" id="pTitle">Meslek / Unvan</div>
+                <div class="cv-contact" id="pContact"></div>
+            </div>
+
+            <div class="cv-section" id="secSummary" style="display:none;">
+                <div class="cv-section-title">Hakkýmda</div>
+                <p class="cv-text" id="pSummary"></p>
+            </div>
+
+            <div class="cv-section" id="secExp" style="display:none;">
+                <div class="cv-section-title">Ýþ Deneyimi</div>
+                <div id="pExp"></div>
+            </div>
+
+            <div class="cv-section" id="secEdu" style="display:none;">
+                <div class="cv-section-title">Eðitim Bilgileri</div>
+                <div id="pEdu"></div>
+            </div>
+
+            <div class="cv-section" id="secSkills" style="display:none;">
+                <div class="cv-section-title">Yetenekler</div>
+                <div class="skills-list" id="pSkills"></div>
+            </div>
+
+            <div class="cv-section" id="secExtra" style="display:none;">
+                <div class="cv-section-title">Sertifikalar ve Ek Bilgiler</div>
+                <p class="cv-text" id="pExtra"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY = "tr_cv_builder_data_v1";
+    let experiences = [];
+    let educations = [];
+
+    function addExperience(data = { role: "", company: "", date: "", desc: "" }) {
+        experiences.push(data);
+        renderInputs();
+        updateCV();
+    }
+
+    function removeExperience(index) {
+        experiences.splice(index, 1);
+        renderInputs();
+        updateCV();
+    }
+
+    function addEducation(data = { degree: "", school: "", date: "" }) {
+        educations.push(data);
+        renderInputs();
+        updateCV();
+    }
+
+    function removeEducation(index) {
+        educations.splice(index, 1);
+        renderInputs();
+        updateCV();
+    }
+
+    function renderInputs() {
+        const expContainer = document.getElementById("expList");
+        expContainer.innerHTML = "";
+        experiences.forEach((exp, i) => {
+            expContainer.innerHTML += `
+                <div class="dynamic-card">
+                    <div class="grid-2">
+                        <input type="text" placeholder="Pozisyon / Görev" value="${exp.role}" oninput="experiences[${i}].role=this.value; updateCV()">
+                        <input type="text" placeholder="Kurum / Þirket Adý" value="${exp.company}" oninput="experiences[${i}].company=this.value; updateCV()">
+                    </div>
+                    <input type="text" style="margin-top:8px;" placeholder="Tarih (Örn: 2025 - 2026)" value="${exp.date}" oninput="experiences[${i}].date=this.value; updateCV()">
+                    <textarea style="margin-top:8px;" placeholder="Yapýlan iþler ve sorumluluklar..." oninput="experiences[${i}].desc=this.value; updateCV()">${exp.desc}</textarea>
+                    <button class="btn-del" onclick="removeExperience(${i})">Sil</button>
+                </div>
+            `;
+        });
+
+        const eduContainer = document.getElementById("eduList");
+        eduContainer.innerHTML = "";
+        educations.forEach((edu, i) => {
+            eduContainer.innerHTML += `
+                <div class="dynamic-card">
+                    <div class="grid-2">
+                        <input type="text" placeholder="Bölüm / Derece" value="${edu.degree}" oninput="educations[${i}].degree=this.value; updateCV()">
+                        <input type="text" placeholder="Okul / Üniversite Adý" value="${edu.school}" oninput="educations[${i}].school=this.value; updateCV()">
+                    </div>
+                    <input type="text" style="margin-top:8px;" placeholder="Mezuniyet Yýlý (Örn: 2022 - 2024)" value="${edu.date}" oninput="educations[${i}].date=this.value; updateCV()">
+                    <button class="btn-del" onclick="removeEducation(${i})">Sil</button>
+                </div>
+            `;
+        });
+    }
+
+    function updateCV() {
+        const fullName = document.getElementById("fullName").value.trim();
+        const jobTitle = document.getElementById("jobTitle").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const location = document.getElementById("location").value.trim();
+        const website = document.getElementById("website").value.trim();
+        const summary = document.getElementById("summary").value.trim();
+        const skills = document.getElementById("skills").value.trim();
+        const extra = document.getElementById("extra").value.trim();
+
+        document.getElementById("pName").textContent = fullName || "AD SOYAD";
+        document.getElementById("pTitle").textContent = jobTitle || "Meslek / Unvan";
+
+        const contacts = [phone, email, location, website].filter(Boolean);
+        document.getElementById("pContact").innerHTML = contacts.map(c => <span>• ${c}</span>).join("");
+
+        document.getElementById("secSummary").style.display = summary ? "block" : "none";
+        document.getElementById("pSummary").textContent = summary;
+
+        const validExp = experiences.filter(e => e.role || e.company);
+        document.getElementById("secExp").style.display = validExp.length ? "block" : "none";
+        document.getElementById("pExp").innerHTML = validExp.map(e => `
+            <div class="cv-item">
+                <div class="cv-item-header">
+                    <span>${e.role}</span>
+                    <span>${e.date}</span>
+                </div>
+                <div class="cv-item-sub">${e.company}</div>
+                ${e.desc ? <p class="cv-text">${e.desc}</p> : ""}
+            </div>
+        `).join("");
+
+        const validEdu = educations.filter(e => e.degree || e.school);
+        document.getElementById("secEdu").style.display = validEdu.length ? "block" : "none";
+        document.getElementById("pEdu").innerHTML = validEdu.map(e => `
+            <div class="cv-item">
+                <div class="cv-item-header">
+                    <span>${e.degree}</span>
+                    <span>${e.date}</span>
+                </div>
+                <div class="cv-item-sub">${e.school}</div>
+            </div>
+        `).join("");
+
+        const skillArr = skills.split(",").map(s => s.trim()).filter(Boolean);
+        document.getElementById("secSkills").style.display = skillArr.length ? "block" : "none";
+        document.getElementById("pSkills").innerHTML = skillArr.map(s => <span class="skill-tag">${s}</span>).join("");
+
+        document.getElementById("secExtra").style.display = extra ? "block" : "none";
+        document.getElementById("pExtra").textContent = extra;
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            fullName, jobTitle, phone, email, location, website, summary, skills, extra, experiences, educations
+        }));
+    }
+
+    function loadSavedData() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const d = JSON.parse(raw);
+            document.getElementById("fullName").value = d.fullName || "";
+            document.getElementById("jobTitle").value = d.jobTitle || "";
+            document.getElementById("phone").value = d.phone || "";
+            document.getElementById("email").value = d.email || "";
+            document.getElementById("location").value = d.location || "";
+            document.getElementById("website").value = d.website || "";
+            document.getElementById("summary").value = d.summary || "";
+            document.getElementById("skills").value = d.skills || "";
+            document.getElementById("extra").value = d.extra || "";
+            experiences = d.experiences || [];
+            educations = d.educations || [];
+        }
+        if (experiences.length === 0) experiences.push({ role: "", company: "", date: "", desc: "" });
+        if (educations.length === 0) educations.push({ degree: "", school: "", date: "" });
+        renderInputs();
+        updateCV();
+    }
+
+    function resetForm() {
+        if (!confirm("Tüm bilgiler silinecek, emin misiniz?")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+    }
+
+    loadSavedData();
+</script>
+
+</body>
+</html>
