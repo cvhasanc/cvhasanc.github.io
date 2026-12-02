@@ -47,6 +47,13 @@
         .btn-add:hover { background: #463026; }
         .btn-del { background: #dc2626; color: #fff; font-size: 12px; padding: 5px 10px; margin-top: 8px; }
         .btn-photo-del { background: #57534e; color: #fff; font-size: 12px; padding: 5px 10px; margin-top: 6px; }
+        .btn-file-pick { background: #44403c; color: #fff; font-size: 13px; padding: 8px 14px; }
+        .btn-file-pick:hover { background: #292524; }
+        .file-status-text {
+            font-size: 13px;
+            color: #57534e;
+            overflow-wrap: anywhere;
+        }
 
         .privacy-banner {
             max-width: 1520px;
@@ -97,7 +104,6 @@
         }
         input[type="text"],
         input[type="email"],
-        input[type="file"],
         textarea {
             width: 100%;
             max-width: 100%;
@@ -107,6 +113,9 @@
             font-size: 14.5px;
             font-family: inherit;
             background: #fff;
+        }
+        input[type="file"] {
+            display: none;
         }
         input:focus, textarea:focus {
             outline: none;
@@ -130,6 +139,7 @@
             padding: 12px 14px;
             border-radius: 9px;
             margin-top: 8px;
+            flex-wrap: wrap;
         }
         .photo-thumb {
             width: 68px;
@@ -138,6 +148,12 @@
             object-fit: cover;
             border: 2px solid #5c4033;
             display: none;
+        }
+        .photo-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .preview-wrapper {
@@ -349,6 +365,10 @@
             <img id="photoThumb" class="photo-thumb" alt="معاينة الصورة">
             <div style="flex:1; min-width:0;">
                 <input type="file" id="photoInput" accept="image/*">
+                <div class="photo-controls-row">
+                    <button type="button" class="btn-file-pick" id="btnPickPhoto">اختيار صورة</button>
+                    <span class="file-status-text" id="photoStatusText">لم يتم اختيار ملف</span>
+                </div>
                 <button type="button" class="btn-photo-del" id="btnDelPhoto" style="display:none;">إزالة الصورة</button>
             </div>
         </div>
@@ -443,9 +463,10 @@
 
 <script>
 (function () {
-    const STORAGE_KEY = "cv_builder_editorial_final_v5";
+    const STORAGE_KEY = "cv_builder_editorial_final_v6";
     let currentLang = "ar";
     let photoData = "";
+    let photoName = "";
     let experiences = [];
     let educations = [];
 
@@ -458,6 +479,9 @@
             privacy: "البيانات والصورة التي تدخلها تُعالج محلياً داخل متصفحك فقط ولا يتم إرسالها أو حفظها على أي خادم خارجي. عند الانتهاء يمكنك الضغط على مسح البيانات.",
             sec1: "1. المعلومات الشخصية",
             photoLbl: "الصورة الشخصية (تظهر بشكل دائري أنيق)",
+            pickPhoto: "اختيار صورة",
+            noPhoto: "لم يتم اختيار ملف",
+            photoSelected: "تم اختيار الصورة",
             delPhoto: "إزالة الصورة",
             nameLbl: "الاسم الكامل",
             namePh: "مثال: سلمى السعيد",
@@ -507,6 +531,9 @@
             privacy: "Girdiğiniz bilgiler ve fotoğraf yalnızca tarayıcınızda işlenir, hiçbir sunucuya gönderilmez. İşiniz bitince Bilgileri Temizle butonuna basabilirsiniz.",
             sec1: "1. Kişisel Bilgiler",
             photoLbl: "Vesikalık / Profil Fotoğrafı (Dairesel görünüm)",
+            pickPhoto: "Fotoğraf Seç",
+            noPhoto: "Dosya seçilmedi",
+            photoSelected: "Fotoğraf seçildi",
             delPhoto: "Fotoğrafı Kaldır",
             nameLbl: "Ad Soyad",
             namePh: "Örn: Betül Yıldız",
@@ -556,6 +583,9 @@
             privacy: "Your entered details and photo are processed locally in your browser only and never sent to any server. Click Clear Data when you finish.",
             sec1: "1. Personal Information",
             photoLbl: "Profile Photo (Circular frame)",
+            pickPhoto: "Choose Photo",
+            noPhoto: "No file chosen",
+            photoSelected: "Photo selected",
             delPhoto: "Remove Photo",
             nameLbl: "Full Name",
             namePh: "e.g. Clara Bennett",
@@ -621,6 +651,7 @@
 
         document.getElementById("sec1Title").textContent = t.sec1;
         document.getElementById("lblPhoto").textContent = t.photoLbl;
+        document.getElementById("btnPickPhoto").textContent = t.pickPhoto;
         document.getElementById("btnDelPhoto").textContent = t.delPhoto;
 
         document.getElementById("lblName").textContent = t.nameLbl;
@@ -660,6 +691,7 @@
         currentLang = i18n[lang] ? lang : "ar";
         document.getElementById("langSelect").value = currentLang;
         applyTranslations();
+        updatePhotoUI();
         renderInputs();
         updateCV();
     }
@@ -667,6 +699,7 @@
     function handlePhotoUpload(event) {
         const file = event.target.files && event.target.files[0];
         if (!file) return;
+        photoName = file.name || "";
         const reader = new FileReader();
         reader.onload = function (e) {
             photoData = e.target.result || "";
@@ -678,16 +711,19 @@
 
     function removePhoto() {
         photoData = "";
+        photoName = "";
         document.getElementById("photoInput").value = "";
         updatePhotoUI();
         updateCV();
     }
 
     function updatePhotoUI() {
+        const t = i18n[currentLang] || i18n.ar;
         const thumb = document.getElementById("photoThumb");
         const delBtn = document.getElementById("btnDelPhoto");
         const cvPhoto = document.getElementById("pPhoto");
         const placeholder = document.getElementById("pPhotoPlaceholder");
+        const statusText = document.getElementById("photoStatusText");
 
         if (photoData) {
             thumb.src = photoData;
@@ -696,6 +732,7 @@
             cvPhoto.src = photoData;
             cvPhoto.style.display = "block";
             placeholder.style.display = "none";
+            statusText.textContent = photoName || t.photoSelected;
         } else {
             thumb.src = "";
             thumb.style.display = "none";
@@ -703,6 +740,7 @@
             cvPhoto.src = "";
             cvPhoto.style.display = "none";
             placeholder.style.display = "block";
+            statusText.textContent = t.noPhoto;
         }
     }
 
@@ -884,6 +922,7 @@
         const payload = {
             currentLang: currentLang,
             photoData: photoData,
+            photoName: photoName,
             fullName: fullName,
             jobTitle: jobTitle,
             phone: phone,
@@ -926,6 +965,9 @@
         document.getElementById("btnReset").addEventListener("click", resetForm);
         document.getElementById("btnAddExp").addEventListener("click", addExperience);
         document.getElementById("btnAddEdu").addEventListener("click", addEducation);
+        document.getElementById("btnPickPhoto").addEventListener("click", function () {
+            document.getElementById("photoInput").click();
+        });
         document.getElementById("btnDelPhoto").addEventListener("click", removePhoto);
         document.getElementById("photoInput").addEventListener("change", handlePhotoUpload);
 
@@ -939,6 +981,7 @@
                 const d = JSON.parse(raw);
                 currentLang = i18n[d.currentLang] ? d.currentLang : "ar";
                 photoData = d.photoData || "";
+                photoName = d.photoName || "";
                 document.getElementById("fullName").value = d.fullName || "";
                 document.getElementById("jobTitle").value = d.jobTitle || "";
                 document.getElementById("phone").value = d.phone || "";
