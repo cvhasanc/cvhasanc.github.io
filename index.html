@@ -463,7 +463,7 @@
 
 <script>
 (function () {
-    const STORAGE_KEY = "cv_builder_editorial_final_v7";
+    const STORAGE_KEY = "cv_builder_editorial_final_v8";
     let currentLang = "ar";
     let photoData = "";
     let photoName = "";
@@ -868,10 +868,9 @@
     }
 
     function formatBullets(text) {
-        const lines = (text || "").split("
-").map(function (l) { return l.trim(); }).filter(Boolean);
+        const lines = (text || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
         if (!lines.length) return "";
-        return "<ul class="cv-bullets">" + lines.map(function (l) { return "<li>" + escapeHtml(l) + "</li>"; }).join("") + "</ul>";
+        return "<ul class=\"cv-bullets\">" + lines.map(function (l) { return "<li>" + escapeHtml(l) + "</li>"; }).join("") + "</ul>";
     }
 
     function updateCV() {
@@ -901,19 +900,19 @@
         document.getElementById("secExp").style.display = validExp.length ? "block" : "none";
         document.getElementById("pExp").innerHTML = validExp.map(function (e) {
             const titleLine = [e.role, e.company].filter(Boolean).map(escapeHtml).join(" - ");
-            return "<div class="cv-row"><div class="cv-date">" + escapeHtml(e.date || "") + "</div><div><div class="cv-row-title">" + titleLine + "</div>" + formatBullets(e.desc) + "</div></div>";
+            return "<div class=\"cv-row\"><div class=\"cv-date\">" + escapeHtml(e.date || "") + "</div><div><div class=\"cv-row-title\">" + titleLine + "</div>" + formatBullets(e.desc) + "</div></div>";
         }).join("");
 
         const validEdu = educations.filter(function (e) { return e.degree || e.school || e.date; });
         document.getElementById("secEdu").style.display = validEdu.length ? "block" : "none";
         document.getElementById("pEdu").innerHTML = validEdu.map(function (e) {
-            return "<div class="cv-row"><div class="cv-date">" + escapeHtml(e.date || "") + "</div><div><div class="cv-row-title">" + escapeHtml(e.degree || "") + "</div>" + (e.school ? "<div class="cv-row-sub">" + escapeHtml(e.school) + "</div>" : "") + "</div></div>";
+            return "<div class=\"cv-row\"><div class=\"cv-date\">" + escapeHtml(e.date || "") + "</div><div><div class=\"cv-row-title\">" + escapeHtml(e.degree || "") + "</div>" + (e.school ? "<div class=\"cv-row-sub\">" + escapeHtml(e.school) + "</div>" : "") + "</div></div>";
         }).join("");
 
         const skillArr = skills.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
         document.getElementById("secSkills").style.display = skillArr.length ? "block" : "none";
         document.getElementById("pSkills").innerHTML = skillArr.map(function (s) {
-            return "<span class="skill-tag">" + escapeHtml(s) + "</span>";
+            return "<span class=\"skill-tag\">" + escapeHtml(s) + "</span>";
         }).join("");
 
         document.getElementById("secExtra").style.display = extra ? "block" : "none";
