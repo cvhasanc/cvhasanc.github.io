@@ -137,7 +137,6 @@
             display: none;
         }
 
-        /* تصميم صفحة السيرة الذاتية المستوحى من الصورة */
         .preview-wrapper {
             display: flex;
             justify-content: center;
@@ -296,7 +295,7 @@
 <header>
     <h1 id="uiTitle">منشئ السيرة الذاتية</h1>
     <div class="header-btns">
-        <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
+        <select id="langSelect" class="lang-select">
             <option value="ar">🇸🇦 العربية</option>
             <option value="tr">🇹🇷 Türkçe</option>
             <option value="en">🇬🇧 English</option>
@@ -318,7 +317,7 @@
         <div class="photo-box">
             <img id="photoThumb" class="photo-thumb" alt="معاينة الصورة">
             <div style="flex:1;">
-                <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
+                <input type="file" id="photoInput" accept="image/*">
                 <button type="button" class="btn-photo-del" id="btnDelPhoto" onclick="removePhoto()" style="display:none;">إزالة الصورة</button>
             </div>
         </div>
@@ -326,32 +325,32 @@
         <div class="grid-2">
             <div>
                 <label id="lblName">الاسم الكامل</label>
-                <input type="text" id="fullName" placeholder="مثال: سلمى السعيد" oninput="updateCV()">
+                <input type="text" id="fullName" placeholder="مثال: سلمى السعيد">
             </div>
             <div>
                 <label id="lblTitle">المسمى الوظيفي / التخصص</label>
-                <input type="text" id="jobTitle" placeholder="مثال: منسقة محتوى وتواصل رقمي" oninput="updateCV()">
+                <input type="text" id="jobTitle" placeholder="مثال: منسقة محتوى وتواصل رقمي">
             </div>
             <div>
                 <label id="lblPhone">رقم الهاتف</label>
-                <input type="text" id="phone" placeholder="+90 555 111 22 33" oninput="updateCV()">
+                <input type="text" id="phone" placeholder="+90 555 111 22 33">
             </div>
             <div>
                 <label id="lblEmail">البريد الإلكتروني</label>
-                <input type="email" id="email" placeholder="salma.saeed@example.com" oninput="updateCV()">
+                <input type="email" id="email" placeholder="salma.saeed@example.com">
             </div>
             <div>
                 <label id="lblLocation">المدينة / المنطقة</label>
-                <input type="text" id="location" placeholder="إسطنبول، تركيا" oninput="updateCV()">
+                <input type="text" id="location" placeholder="إسطنبول، تركيا">
             </div>
             <div>
                 <label id="lblWebsite">لينكدإن / موقع / حساب</label>
-                <input type="text" id="website" placeholder="linkedin.com/in/salmasaeed" oninput="updateCV()">
+                <input type="text" id="website" placeholder="linkedin.com/in/salmasaeed">
             </div>
         </div>
 
         <label id="lblSummary">نبذة تعريفية / ملخص</label>
-        <textarea id="summary" placeholder="مثال: متخصصة في تنظيم المحتوى وإدارة الحسابات الرقمية وتحسين تجربة العملاء..." oninput="updateCV()"></textarea>
+        <textarea id="summary" placeholder="مثال: متخصصة في تنظيم المحتوى وإدارة الحسابات الرقمية وتحسين تجربة العملاء..."></textarea>
 
         <h2 id="sec2Title">2. الخبرات العملية</h2>
         <div id="expList"></div>
@@ -363,10 +362,10 @@
 
         <h2 id="sec4Title">4. المهارات والأعمال الإضافية / التطوعية</h2>
         <label id="lblSkills">المهارات (افصل بينها بفاصلة)</label>
-        <input type="text" id="skills" placeholder="مثال: إدارة المحتوى، التصميم، التنسيق، العمل الجماعي" oninput="updateCV()">
+        <input type="text" id="skills" placeholder="مثال: إدارة المحتوى، التصميم، التنسيق، العمل الجماعي">
 
         <label id="lblExtra">الأعمال التطوعية / الشهادات / معلومات إضافية</label>
-        <textarea id="extra" placeholder="مثال: تطوع في تنظيم ورش عمل طلابية (2023 - 2024) | شهادات تدريبية..." oninput="updateCV()"></textarea>
+        <textarea id="extra" placeholder="مثال: تطوع في تنظيم ورش عمل طلابية (2023 - 2024) | شهادات تدريبية..."></textarea>
     </div>
 
     <div class="preview-wrapper">
@@ -412,7 +411,7 @@
 </div>
 
 <script>
-    const STORAGE_KEY = "cv_builder_editorial_v5";
+    const STORAGE_KEY = "cv_builder_editorial_v6";
     let currentLang = "ar";
     let photoData = "";
     let experiences = [];
@@ -520,4 +519,7 @@
         en: {
             dir: "ltr",
             pageTitle: "Online CV Builder",
-           
+            printBtn: "📄 Download PDF / Print",
+            resetBtn: "🗑️ Clear Data",
+            privacy: `🔒 <strong>Privacy Guarantee:</strong> Your entered details and photo are processed locally in your browser only and never sent to any server. Click <strong>"Clear Data"</strong> when you finish.`,
+            sec1: "1
